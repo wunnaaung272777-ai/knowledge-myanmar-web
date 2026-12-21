@@ -4,7 +4,7 @@ services:
   - type: web
     name: knowledge-myanmar-web
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /healthz
     envVars:
       - key: APP_PASSWORD
