@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ခေါင်းစဉ်ပေးရုံနဲ့ မြန်မာ Knowledge Video</title>
+<style>
+  :root{
+    --bg:#0d0f14; --card:#161a22; --card2:#1c212c; --line:#262d3a;
+    --text:#eef1f6; --muted:#9aa6b8; --accent:#f5b942; --accent2:#e8590c;
+    --ok:#2fbf71; --err:#ff6b6b; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1000px 500px at 50% -10%,#232a3a 0%,var(--bg) 60%);
+       color:var(--text);font-family:"Noto Sans Myanmar","Pyidaungsu",system-ui,sans-serif;
+       min-height:100vh;padding:28px 16px 60px}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-size:clamp(22px,4vw,32px);margin:0 0 6px;line-height:1.4}
+  h1 .hl{color:var(--accent)}
+  .sub{color:var(--muted);margin:0 0 24px;line-height:1.7}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:22px;margin-bottom:18px}
+  label{display:block;font-size:14px;color:var(--muted);margin:0 0 8px}
+  input[type=text],textarea,select{width:100%;background:var(--card2);
+    border:1px solid var(--line);border-radius:12px;color:var(--text);
+    padding:14px;font-size:16px;font-family:inherit}
+  #title{font-size:19px;padding:17px}
+  textarea{min-height:120px;resize:vertical;line-height:1.7;font-size:15px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:1px solid var(--line);background:var(--card2);color:var(--muted);
+        border-radius:99px;padding:7px 14px;cursor:pointer;font-size:14px;
+        font-family:inherit;transition:.15s}
+  .chip:hover{border-color:var(--accent);color:var(--text)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .voices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .voice{border:1px solid var(--line);background:var(--card2);border-radius:12px;
+         padding:14px;cursor:pointer;text-align:center;transition:.15s}
+  .voice.active{border-color:var(--accent);background:#2a2113}
+  .voice .name{font-weight:700;font-size:16px}
+  .voice .desc{color:var(--muted);font-size:13px;margin-top:2px}
+  .row{display:flex;align-items:center;gap:12px}
+  input[type=range]{flex:1;accent-color:var(--accent)}
+  .switch{display:flex;align-items:center;gap:10px;cursor:pointer;
+          color:var(--text);font-size:15px}
+  .switch input{width:20px;height:20px;accent-color:var(--accent)}
+  details{margin-top:4px}
+  summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 0}
+  .go{width:100%;padding:16px;border:0;border-radius:14px;cursor:pointer;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#1a1405;font-size:17px;font-weight:800;font-family:inherit}
+  .go:disabled{opacity:.5;cursor:wait}
+  .bar{height:12px;background:var(--card2);border-radius:99px;overflow:hidden;margin:14px 0 8px}
+  .bar>i{display:block;height:100%;width:0;border-radius:99px;transition:width .4s;
+         background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .msg{color:var(--muted);line-height:1.7;white-space:pre-wrap;word-break:break-word}
+  .msg.err{color:var(--err)}
+  video{width:100%;max-height:70vh;border-radius:14px;background:#000;margin-top:14px}
+  .dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .dl a{flex:1;min-width:140px;text-align:center;text-decoration:none;padding:13px;
+        border-radius:12px;border:1px solid var(--line);background:var(--card2);
+        color:var(--text);font-weight:700}
+  .dl a.main{background:var(--ok);border-color:var(--ok);color:#06130c}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  {% if auth_enabled %}
+  <form method="post" action="/logout" style="text-align:right;margin-bottom:8px">
+    <button type="submit" class="chip">Logout</button>
+  </form>
+  {% endif %}
+  <h1>💡 ခေါင်းစဉ်တစ်ခုပေးရုံနဲ့<br><span class="hl">မြန်မာအသံ + မြန်မာ Subtitle</span> Knowledge Video</h1>
+  <p class="sub">ခေါင်းစဉ်ထည့်လိုက်ရင် အကြောင်းအရာကို ရှာဖွေပြီး မြန်မာ script ရေး၊
+     အကြောင်းအရာနဲ့ လိုက်မယ့် ပုံ/video တွေ ထည့်ပြီး မြန်မာအသံနဲ့
+     subtitle ပါတဲ့ video အလိုအလျောက် ထုတ်ပေးပါမယ်။</p>
+
+  <form id="form">
+    <div class="card">
+      <label for="title">ခေါင်းစဉ် (မြန်မာ သို့မဟုတ် English)</label>
+      <input type="text" id="title" placeholder="ဥပမာ — Black Hole ဆိုတာ ဘာလဲ" required>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label>မြန်မာအသံ</label>
+          <div class="voices">
+            <div class="voice active" data-voice="thiha">
+              <div class="name">🧔 သီဟ</div><div class="desc">အမျိုးသားအသံ</div>
+            </div>
+            <div class="voice" data-voice="nilar">
+              <div class="name">👩 နီလာ</div><div class="desc">အမျိုးသမီးအသံ</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="minutes">Video အရှည်</label>
+          <select id="minutes">
+            <option value="1">၁ မိနစ်ခန့် (Shorts / TikTok)</option>
+            <option value="3">၃ မိနစ်ခန့်</option>
+            <option value="5">၅ မိနစ်ခန့်</option>
+            <option value="10">၁၀ မိနစ်ခန့်</option>
+          </select>
+          <div style="height:14px"></div>
+          <label for="ratio">Video အချိုး</label>
+          <select id="ratio">
+            <option value="9:16">9:16 (TikTok / Shorts / Reels)</option>
+            <option value="16:9">16:9 (YouTube)</option>
+            <option value="1:1">1:1 (Facebook)</option>
+          </select>
+        </div>
+        <div>
+          <label for="style">ပြောပုံစံ</label>
+          <select id="style">
+            <option value="documentary">📚 Documentary ရှင်းပြပုံစံ</option>
+            <option value="fun">🤯 စိတ်ဝင်စားစရာ အချက်များ (Fun Facts)</option>
+            <option value="story">📖 ဇာတ်လမ်းပြောပုံစံ</option>
+          </select>
+        </div>
+        <div>
+          <label>Subtitle အရွယ်အစား — <b id="subVal" style="color:var(--accent)">20</b></label>
+          <div class="row">
+            <span>14</span>
+            <input type="range" id="subtitleSize" min="14" max="30" step="1" value="20">
+            <span>30</span>
+          </div>
+          <div style="height:10px"></div>
+          <label class="switch"><input type="checkbox" id="burn" checked>
+            မြန်မာ subtitle ကို video ထဲ ထည့်မယ်</label>
+        </div>
+      </div>
+
+      <details>
+        <summary>ကိုယ်ပိုင် မြန်မာ script ရှိရင် ဒီမှာ ထည့်ပါ (မထည့်ရင် ခေါင်းစဉ်ကနေ အလိုအလျောက် ရေးပေးမယ်)</summary>
+        <textarea id="customScript" placeholder="မြန်မာ script အပြည့်အစုံကို ဒီမှာ ကူးထည့်ပါ…"></textarea>
+      </details>
+    </div>
+
+    <button class="go" id="go" type="submit">🚀 Knowledge Video ထုတ်မယ်</button>
+  </form>
+
+  <div class="card hidden" id="statusCard">
+    <div class="bar"><i id="barFill"></i></div>
+    <p class="msg" id="msg">စတင်နေပါတယ်…</p>
+    <div id="result" class="hidden">
+      <video id="player" controls playsinline></video>
+      <div class="dl">
+        <a class="main" id="dlVideo" href="#">⬇️ Video (MP4)</a>
+        <a id="dlSrt" href="#">⬇️ Subtitle (.srt)</a>
+        <a id="dlScript" href="#">⬇️ Script</a>
+        <a id="dlSources" href="#">⬇️ Sources</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let voice = "thiha", pollTimer = null;
+
+const examples = ["Black Hole ဆိုတာ ဘာလဲ", "လူသားတွေ အိပ်စက်ရတဲ့ အကြောင်းရင်း",
+  "ပင်လယ်နက်ထဲက ထူးဆန်းတဲ့ သတ္တဝါများ", "Ancient Egypt pyramids",
+  "AI ဆိုတာ ဘာလဲ", "မြန်မာနိုင်ငံရဲ့ သမိုင်း"];
+examples.forEach(text => {
+  const chip = document.createElement("button");
+  chip.type = "button"; chip.className = "chip"; chip.textContent = text;
+  chip.onclick = () => { $("title").value = text; $("title").focus(); };
+  $("chips").appendChild(chip);
+});
+
+document.querySelectorAll(".voice").forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll(".voice").forEach(v => v.classList.remove("active"));
+    el.classList.add("active"); voice = el.dataset.voice;
+  };
+});
+$("subtitleSize").oninput = e => $("subVal").textContent = e.target.value;
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const payload = {
+    title: $("title").value.trim(),
+    minutes: parseFloat($("minutes").value),
+    ratio: $("ratio").value,
+    style: $("style").value,
+    voice: voice,
+    burn_subtitle: $("burn").checked,
+    subtitle_size: parseInt($("subtitleSize").value, 10),
+    custom_script: $("customScript").value
+  };
+  $("go").disabled = true;
+  $("statusCard").classList.remove("hidden");
+  $("result").classList.add("hidden");
+  $("msg").className = "msg";
+  $("msg").textContent = "စတင်နေပါတယ်…";
+  $("barFill").style.width = "3%";
+  $("statusCard").scrollIntoView({behavior: "smooth"});
+
+  try {
+    const resp = await fetch("/api/jobs", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || "တစ်ခုခု မှားသွားပါတယ်။");
+    poll(data.job_id);
+  } catch (err) {
+    showError(err.message);
+  }
+};
+
+function poll(jobId) {
+  clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    try {
+      const resp = await fetch("/api/jobs/" + jobId);
+      const job = await resp.json();
+      $("barFill").style.width = (job.progress || 0) + "%";
+      $("msg").textContent = job.message || "";
+      if (job.status === "done") {
+        clearInterval(pollTimer);
+        $("go").disabled = false;
+        const r = job.result;
+        $("msg").textContent = "✅ ပြီးပါပြီ။ " + r.scenes + " scene၊ " +
+          r.duration + " စက္ကန့် video ပါ။";
+        $("player").src = "/watch/" + jobId + "/" + r.video;
+        $("dlVideo").href = "/download/" + jobId + "/" + r.video;
+        $("dlSrt").href = "/download/" + jobId + "/" + r.srt;
+        $("dlScript").href = "/download/" + jobId + "/" + r.script;
+        $("dlSources").href = "/download/" + jobId + "/" + r.sources;
+        $("result").classList.remove("hidden");
+      } else if (job.status === "error") {
+        clearInterval(pollTimer);
+        showError(job.message);
+      }
+    } catch (err) { /* keep polling through brief hiccups */ }
+  }, 1500);
+}
+
+function showError(text) {
+  $("go").disabled = false;
+  $("msg").className = "msg err";
+  $("msg").textContent = "❌ " + text;
+}
+</script>
+</body>
+</html>

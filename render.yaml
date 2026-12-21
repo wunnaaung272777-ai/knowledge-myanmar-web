@@ -1,0 +1,19 @@
+# Render.com Blueprint — repo ကို GitHub တင်ပြီး Render မှာ
+# "New > Blueprint" နဲ့ ဒီ repo ကို ရွေးလိုက်ရုံပဲ။
+services:
+  - type: web
+    name: knowledge-myanmar-web
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_PASSWORD
+        generateValue: true   # Render dashboard မှာ ကြည့်ပြီး login ဝင်ပါ
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: OPENAI_API_KEY
+        sync: false           # dashboard မှာ ကိုယ်တိုင် ဖြည့်ပါ (optional)
+      - key: PEXELS_API_KEY
+        sync: false           # optional

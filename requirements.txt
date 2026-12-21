@@ -1,0 +1,6 @@
+flask>=3.0
+edge-tts>=6.1
+gTTS>=2.5
+deep-translator>=1.11
+requests>=2.31
+gunicorn>=22.0

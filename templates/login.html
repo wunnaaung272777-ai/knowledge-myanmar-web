@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — မြန်မာ Knowledge Video</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;
+       background:#0d0f14;color:#eef1f6;
+       font-family:"Noto Sans Myanmar","Pyidaungsu",system-ui,sans-serif}
+  .card{background:#161a22;border:1px solid #262d3a;border-radius:16px;
+        padding:30px;width:min(380px,100%)}
+  h1{font-size:21px;margin:0 0 6px;line-height:1.5}
+  p{color:#9aa6b8;margin:0 0 20px;line-height:1.7}
+  input{width:100%;box-sizing:border-box;background:#1c212c;border:1px solid #262d3a;
+        border-radius:12px;color:#eef1f6;padding:14px;font-size:16px;font-family:inherit}
+  button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;cursor:pointer;
+         background:linear-gradient(135deg,#f5b942,#e8590c);color:#1a1405;
+         font-size:16px;font-weight:800;font-family:inherit}
+  .err{color:#ff6b6b;margin-top:14px}
+</style>
+</head>
+<body>
+  <form class="card" method="post">
+    <h1>💡 မြန်မာ Knowledge Video</h1>
+    <p>ဆက်သုံးဖို့ password ထည့်ပေးပါ။</p>
+    <input type="password" name="password" placeholder="Password" required autofocus>
+    <button type="submit">ဝင်မယ်</button>
+    {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  </form>
+</body>
+</html>
